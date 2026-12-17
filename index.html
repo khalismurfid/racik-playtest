@@ -2537,6 +2537,7 @@ body {
 .clue-access-list div { display: flex; flex-wrap: wrap; gap: 8px; }
 .clue-access-list button { min-height: 44px; padding: 8px 12px; border: 1px solid var(--wood-line); border-radius: 5px; background: #2a2018; color: var(--text-light); cursor: pointer; }
 .upgrade-section > summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
+.epilogue-summary > summary { cursor: pointer; padding: 12px 0; color: var(--text-light); font-weight: 700; }
 
 /* Dialogue Panel: Dark Smoked Teak */
 .dialogue-panel {
@@ -5690,8 +5691,8 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
     {
       kicker: '00:45 WIB · Malam Keempat',
       title: 'Lonceng Kuningan Berdenting Sendiri',
-      body: 'Hujan menampar atap seng. Sebelum lampu depan menyala, lonceng di atas tirai berdenting sekali. Di bawah pintu, ada amplop dari RS Selatan yang basah di bagian sudutnya.',
-      note: 'Kamu menyelipkan amplop itu di bawah kitab agar tidak terbang.'
+      body: 'Hujan menampar atap seng. Sebelum lampu depan menyala, lonceng di atas tirai berdenting sekali.',
+      note: 'Kamu menyelipkan kain lap ke bawah kaki meja yang masih goyah.'
     },
     {
       kicker: 'Pesan Terakhir di Halaman Belakang Kitab',
@@ -5707,7 +5708,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
       kicker: '00:40 WIB · Sebelum Tirai Dibuka',
       title: 'Tinta Biru di Kertas Dluwang',
       body: 'Hawa dingin bekas duduknya {{wiryoRef}} semalam masih menyangkut di serat meja jati. Saat kamu membuka Kitab Resep Mbah untuk memeriksa persediaan bahan, guratan tinta biru pucat perlahan merembes di tepi halaman—tulisan tangan Mbah yang semalam masih kosong melompong.',
-      note: 'Kata-kata Bu Lastri di malam pertama terngiang lagi: kepekaan batin keturunan Mbah baru benar-benar terjaga setelah cucunya menyuguhkan jamu pertama bagi pengunjung dari dunia lain.'
+      note: 'Kamu mengusap pinggir kertas. Warna birunya tak pindah ke ujung jari.'
     },
     {
       kicker: 'Catatan Tinta Biru Mbah',
@@ -6274,7 +6275,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
           playerLine: 'Iya, Bu. Ibu kenal dekat sama Mbah dulu?',
           replies: [
             { speaker: 'guest', text: 'Ibu Lastri dari Pasar Kembang, Nak. Ibu yang selalu kirim melati buat Mbah tiap Jumat Kliwon.' },
-            { speaker: 'guest', text: 'Mbah dulu pernah pesan, kalau suatu malam bara anglomu mendadak berubah dingin sendiri, jangan pernah kasih jahe ke pengunjung itu.' }
+            { speaker: 'guest', text: 'Kalau malam sudah larut, Mbah suka menyisihkan bunga yang paling segar di dekat tungku. Katanya ada tamu yang mampir belakangan.' }
           ]
         },
         {
@@ -6283,7 +6284,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
           requiresClue: 'lastri_basket',
           playerLine: 'Bunga melatinya banyak banget, Bu. Mbah dulu selalu nyetok melati sebanyak itu?',
           replies: [
-            { speaker: 'guest', text: 'Iya, Nak. Katanya kedai ini bukan cuma tempat singgah orang pulang kerja. Nanti kalau kamu sudah benar-benar bertemu pengunjung jam tiga pagi, kepekaan batin warisan Mbah bakal ikut terbuka sendiri.' }
+            { speaker: 'guest', text: 'Iya, Nak. Yang mekar hari itu dipisah di keranjang kecil. Mbah tidak suka bunganya diremas sampai layu.' }
           ]
         }
       ],
@@ -6301,7 +6302,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
           reactionKnown: 'Dia tersenyum hangat. "Rasanya persis kayak racikan Mbah. Ibu pamit dulu ya, Nak. Jaga bara tetap hidup besok malam."',
           revealsName: true,
           ripple: 'Malam pertama selesai dengan tenang. Pesan Bu Lastri soal bara dingin masih terngiang.',
-          primbonUnlock: 'Pesan Bu Lastri: Kalau suatu malam bara anglo berubah dingin sendiri, hindari Jahe Merah dan gunakan seduhan melati.'
+          primbonUnlock: 'Pesan Bu Lastri: Mbah menyisihkan bunga segar di dekat tungku untuk tamu yang datang larut.'
         },
         wrong: {
           flag: 'lastri_ok',
@@ -6309,7 +6310,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
           tip: 4000,
           title: 'Cukup Hangat',
           reaction: 'Dia mengangguk maklum. "Sudah lumayan buat malam pertama, Nak. Pelan-pelan nanti tanganmu terbiasa seperti Mbah."',
-          ripple: 'Malam pertama selesai. Kedai siap menghadapi Malam 2.',
+          ripple: 'Bu Lastri mengangkat kembali keranjang melatinya.',
           primbonUnlock: null
         }
       }
@@ -6530,7 +6531,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
           tip: 10000,
           title: 'Takaran Nenek (Pengunjung Tenang)',
           reaction: 'Ketegangan di ruangan pelan-pelan reda. Bara anglo kembali oranye hangat. "Kamu masih pegang takaran nenekmu, Nak." Sebelum hilang ke kabut, angin dingin menyibak halaman Kitab Resep Mbah di meja—dan sejenak, guratan tinta biru samar terlihat di pinggir kertas.',
-          ripple: 'Halaman Kitab Mbah mulai menampakkan tinta tersembunyi. Mata Batinmu siap terbuka di Malam 3.',
+          ripple: 'Di pinggir kitab, guratan biru mulai tampak.',
           primbonUnlock: 'Catatan Mbah #3: Pengunjung yang datang bersama bara biru tidak cocok dengan jahe. Tenangkan dengan melati dan garam krosok.'
         },
         scalding: {
@@ -6539,7 +6540,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
           tip: 0,
           title: 'Uap Membakar Es (Jahe Merah)',
           reaction: 'Begitu uap panas menyentuh wajahnya, terdengar desis dingin kayak air jatuh ke besi panas. Lampu kedai berkedip keras. "Panas sekali, Nak..." Waktu lampu menyala lagi, bangkunya sudah kosong—hanya halaman Kitab Mbah yang terbuka sendiri dengan bekas tinta biru dingin.',
-          ripple: 'Kini jelas tidak semua pengunjungmu manusia. Tinta tersembunyi Mbah mulai terbaca di Malam 3.',
+          ripple: 'Halaman kitab masih terbuka ketika lampu menyala lagi.',
           primbonUnlock: 'Catatan Mbah #3: Jahe Merah melukai pengunjung dari dunia lain—sekaligus jadi tanda bahwa mereka bukan manusia biasa.'
         },
         dispel: {
@@ -6548,7 +6549,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
           tip: 0,
           title: 'Samaran Luruh (Daun Kelor)',
           reaction: 'Gelas kaca retak halus seketika. Udara di belakang bahunya beriak dingin seperti kabut pekat. Dia menatapmu lama sekali lalu mundur ke gelap, meninggalkan hawa beku yang membuat tinta biru di Kitab Mbah perlahan muncul.',
-          ripple: 'Daun Kelor mengguncang samarannya—dan membangkitkan kepekaan batinmu di Malam 3.',
+          ripple: 'Retakan tipis tertinggal di gelas.',
           primbonUnlock: 'Catatan Mbah #3: Daun Kelor langsung meluruhkan samaran pengunjung dari dunia lain.'
         },
         wrong: {
@@ -6557,7 +6558,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
           tip: 5000,
           title: 'Diam Sebelum Subuh',
           reaction: 'Dia cuma nyentuh pinggir gelas tanpa minum sedikit pun. "Takaranmu belum sama kayak Mbah... besok malam lihatlah lebih dalam, Nak." Saat dia pergi, angin dingin menyibak Kitab Mbah dan memunculkan tulisan biru samar.',
-          ripple: 'Pertemuan aneh ini membuat tinta tersembunyi di Kitab Mbah mulai terbaca di Malam 3.',
+          ripple: 'Bekas tangannya perlahan hilang dari pinggir gelas.',
           primbonUnlock: null
         }
       }
@@ -6660,7 +6661,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
       batinReaction: 'Ia tersenyum tipis sambil merapikan selendangnya. "Kenapa, Mas? Ada yang aneh sama selendang saya?"',
       openingLines: [
         { speaker: 'stage', text: 'Seorang perempuan berkebaya biru meletakkan selendang terlipat di sebelah gelas. Di luar, jangkrik berhenti bersuara.' },
-        { speaker: 'guest', text: 'Malam, Mas. Saya masih harus mampir ke pendapa sebelum pulang. Boleh yang hangat? Jangan terlalu manis, nanti lengket di tenggorokan.' }
+        { speaker: 'guest', text: 'Malam, Mas. Saya masih harus mampir ke pendapa sebelum pulang. Boleh yang hangat tanpa gula aren? Rasanya suka tertinggal di tenggorokan.' }
       ],
       conversation: [
         {
@@ -6763,7 +6764,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
           playerLine: 'Sekarang saya sudah mengerti isi catatan Mbah, Pak. Bapak cuma mau ditemani sampai subuh?',
           replies: [
             { speaker: 'guest', text: 'Benar, Nak. Selama masih ada yang menjaga kedai ini dengan jujur, kami—termasuk aku, Wiryo—punya tempat singgah supaya tidak tersesat.' },
-            { speaker: 'guest', text: 'Sekarang pilihan ada di tanganmu: tenangkan aku dengan melati, atau buka tabirku dengan daun kelor.' }
+            { speaker: 'guest', text: 'Dulu Mbah membiarkanku duduk sampai hujan reda. Kadang kami tak bicara sama sekali.' }
           ]
         },
         {
@@ -6773,7 +6774,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
           replies: [
             { speaker: 'stage', text: 'Bahu Pak Wiryo sedikit merosot. Pandangannya jatuh ke permukaan meja jati yang lembap.' },
             { speaker: 'guest', text: 'Malam itu hujan sama derasnya seperti sekarang, Nak. Aku terlambat tiba ke Kamar 4, dan pasien mudaku pergi sendirian dalam dingin. Sejak itu, kami berdua sama-sama tersangkut di Jalan Selatan.' },
-            { speaker: 'guest', text: 'Kalau besok malam seorang perempuan berdaster pucat mengetuk kedaimu... tolong jangan beri dia api jahe.' }
+            { speaker: 'guest', text: 'Kalau seorang perempuan berdaster pucat datang kemari, tolong dengarkan dia. Dulu aku tidak sempat.' }
           ]
         },
         {
@@ -6806,7 +6807,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
           tip: 8000,
           title: 'Tabir Terbuka Penuh (Daun Kelor)',
           reaction: 'Gelas retak lurus dari atas ke bawah. Wujud Pak Wiryo berubah menjadi bayangan priyayi tua berseragam dokter kolonial—penjaga lama RS Selatan. Ia mengangguk pelan. "Sekarang kamu tahu siapa aku sebenarnya, Nak."',
-          ripple: 'Akhir Rahasia Malam 3: Identitas asli Pak Wiryo sebagai dokter tua RS Selatan akhirnya terungkap.',
+          ripple: 'Retakan lurus membelah gelas yang ditinggalkannya.',
           primbonUnlock: 'Catatan Akhir Mbah: Pak Wiryo adalah dokter lama RS Selatan yang masih berjaga setiap malam.'
         },
         scalding: {
@@ -6815,7 +6816,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
           tip: 0,
           title: 'Bara Menolak (Jahe Merah)',
           reaction: 'Uap jahe memercikkan dingin yang membekukan meja. Lampu kedai berkedip keras. "Sayang sekali, Nak... kamu belum siap meneruskan kedai ini." Ia menghilang bersama kabut.',
-          ripple: 'Akhir Malam 3: Hubungan dengan dunia sebelah memanas.',
+          ripple: 'Meja masih terasa dingin setelah ia pergi.',
           primbonUnlock: null
         },
         wrong: {
@@ -6824,7 +6825,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
           tip: 5000,
           title: 'Masih Perlu Belajar',
           reaction: 'Ia tersenyum tipis tanpa menyentuh gelasnya. "Pelan-pelan saja, Nak. Malam masih panjang."',
-          ripple: 'Akhir Malam 3: Ia masih menunggu takaran yang tepat darimu.',
+          ripple: 'Gelasnya masih penuh di atas meja.',
           primbonUnlock: null
         }
       }
@@ -7018,6 +7019,10 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
         text: 'Hawa hangat manusia normal, meski detaknya cepat karena tegang. Tidak perlu Mata Batin untuk mengenalinya.'
       },
       batinReaction: 'Dia mengernyit tidak nyaman. "Mas... jangan natap aku kayak gitu dong, aku udah cukup merinding dari tadi."',
+      archiveAtServing: [
+        { speaker: 'stage', text: 'Ia meletakkan map itu di samping gelas.' },
+        { speaker: 'guest', text: 'Ini catatan pasien bernama Laras dan Dokter Wiryo. Mereka ada di Kamar 4 pada malam badai itu. Besok aku harus menyerahkannya ke kepala ruang.' }
+      ],
       openingLines: [
         { speaker: 'stage', text: 'Perempuan berkardigan itu masuk sambil memeluk map cokelat tua bertuliskan "ARSIP KAMAR 4 · RS SELATAN". Tangannya masih sedikit gemetar.' },
         { speaker: 'guest', text: 'Mas... aku nemu berkas lamanya! Boleh bikinin yang nenangin tanpa gula sambil aku cerita semuanya?' }
@@ -7148,7 +7153,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
           tip: 10000,
           title: 'Tabir Jalan Selatan Terbuka',
           reaction: 'Daun Kelor membuat kabut di kaca jendela menyibak luas—memperlihatkan puluhan lentera kecil berbaris tenang di sepanjang jalan selatan, termasuk bayangan Pak Wiryo dan Laras yang melambai pelan. "Kamu punya nyali besar, Nak."',
-          ripple: 'Akhir Rahasia Malam 4: Kamu melihat seluruh iring-iringan jalan selatan dan tetap berdiri tegak.',
+          ripple: 'Cahaya lentera kecil masih tampak di balik kaca.',
           primbonUnlock: 'Catatan Rahasia: Jalan selatan di jam tiga pagi tidak pernah benar-benar sepi.'
         },
         scalding: {
@@ -7157,7 +7162,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
           tip: 0,
           title: 'Peringatan Tengah Malam (Jahe Merah)',
           reaction: 'Lentera kuningan di meja padam seketika, menyisakan hawa dingin menusuk. "Api jahe untuk seorang penjemput... nenekmu pasti kecewa melihatmu lupa batas, Nak." Ia lenyap bersama kabut pekat.',
-          ripple: 'Akhir Buruk Malam 4: Sang Penjemput pergi dengan kecewa. Masih banyak yang harus kamu pelajari.',
+          ripple: 'Sumbu lentera meninggalkan bau asap di meja.',
           primbonUnlock: null
         },
         wrong: {
@@ -7166,7 +7171,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
           tip: 0,
           title: 'Belum Sampai Takaran Mbah',
           reaction: 'Ia hanya menatap permukaan gelasmu sebentar. "Belum cukup tenang untuk jalan pulang yang panjang, Nak. Teruslah belajar."',
-          ripple: 'Akhir Malam 4: Ia pergi meninggalkan lentera yang perlahan meredup di ujung gang.',
+          ripple: 'Cahaya lenteranya perlahan meredup di ujung gang.',
           primbonUnlock: null
         }
       }
@@ -7794,7 +7799,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
       return 'Seduhan Melati tanpa hangat terlalu hambar bagi tubuh manusia yang menggigil.';
     }
     if (outcomeKey === 'too_sweet') {
-      return 'Ratri meminta seduhan yang tidak terlalu manis; coba tanpa gula aren.';
+      return 'Ratri meminta seduhan tanpa gula aren.';
     }
     if (outcomeKey === 'dispel') {
       return 'Daun Kelor meluruhkan samaran pengunjung dari dunia lain, bukan menenangkan mereka.';
@@ -8144,7 +8149,9 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
         subtitle: 'Hujan tinggal titik-titik kecil di tirai.',
         paragraphs: [
           'Azan terdengar dari ujung jalan. Kamu mencuci gelas terakhir dan menaruhnya terbalik di rak. Di meja, lentera kuningan masih menyala.',
-          'Besok Sari harus membawa map itu ke kepala ruang. Kunci laci Mbah kamu gantung di dekat pintu, supaya tidak perlu dicari lagi malam nanti.',
+          flags.wiryo_m3_ally
+            ? 'Besok Sari harus membawa map itu ke kepala ruang. Kunci laci Mbah kamu gantung di dekat pintu, supaya tidak perlu dicari lagi malam nanti.'
+            : 'Besok Sari harus membawa map itu ke kepala ruang. Kamu melipat kain lap dan menaruhnya di samping kitab Mbah.',
           ...(flags.ratri_burned ? ['Di kain lap masih tertinggal bau melati hangus dari gelas yang retak. Kamu menyisihkan pecahannya agar tak melukai tangan.'] : [])
         ],
         kamar4Status,
@@ -11417,7 +11424,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
       tutorialStrip = `
         <div class="tutorial-strip batin-tutorial-strip" id="batin-tutorial-strip">
           <div class="tut-body">
-            <div><span class="tutorial-tag batin-tag">Malam 3 · Mata Batin Aktif</span> Kamu punya <strong>${state.mataBatinMax} Fokus</strong> per malam (reset tiap malam). Simpan untuk pengunjung yang mencurigakan—menatap manusia dengan Mata Batin bikin mereka risih dan enggan memberi tip.</div>
+            <div><span class="tutorial-tag batin-tag">Malam 3 · Mata Batin Aktif</span> Kamu punya <strong>${state.mataBatinMax} Fokus</strong> per malam. Gunakan saat perlu; perhatikan juga bagaimana tamu merespons.</div>
           </div>
           <button type="button" class="tutorial-close" id="btn-dismiss-batin-tut">Mengerti ✕</button>
         </div>
@@ -11822,12 +11829,12 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
           <div class="epilogue-body">
             ${epilogue.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')}
           </div>
-          <div class="epilogue-scorecard">
+          <details class="epilogue-summary"><summary>Catatan perjalanan</summary><div class="epilogue-scorecard">
             <div class="ep-stat"><span class="ep-val">${escapeHtml(epilogue.kamar4Status)}</span><span class="ep-lbl">Status Kamar 4</span></div>
             <div class="ep-stat"><span class="ep-val">${epilogue.upgradesOwned}/${epilogue.totalUpgrades}</span><span class="ep-lbl">Peralatan &amp; Bahan</span></div>
             <div class="ep-stat"><span class="ep-val">${fmtRp(state.cash)}</span><span class="ep-lbl">Kas Akhir Kedai</span></div>
             <div class="ep-stat"><span class="ep-val">${epilogue.historyIncomplete ? '≥ ' + epilogue.zeroPayCount + 'x' : (epilogue.zeroPayCount === 0 ? 'Nihil' : epilogue.zeroPayCount + 'x')}</span><span class="ep-lbl">Racikan Rp0${epilogue.historyIncomplete ? ' · data lama tidak lengkap' : ''}</span></div>
-          </div>
+          </div></details>
         </div>
     ` : '';
 
@@ -12405,9 +12412,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
         render();
         global.setTimeout(() => {
           if (guest.id === 'sari_m4' && !state.flags.kamar4_archive_read) {
-            const archiveNode = guest.conversation.find(node => node.id === 'sari4_truth');
-            state.chatLog.push({ speaker: 'stage', text: 'Sambil menunggu jamu, ia membuka map yang dibawanya.' });
-            for (const reply of archiveNode.replies) state.chatLog.push({ ...reply, ...(reply.speaker === 'guest' ? { speakerName: ENGINE.getGuestDisplayName(state, guest) } : {}) });
+            for (const reply of guest.archiveAtServing) state.chatLog.push({ ...reply, ...(reply.speaker === 'guest' ? { speakerName: ENGINE.getGuestDisplayName(state, guest) } : {}) });
             state.flags.kamar4_archive_read = true;
             ENGINE.revealGuestName(state, DATA.GUESTS.find(g => g.id === 'laras'));
           }
