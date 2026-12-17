@@ -2532,6 +2532,10 @@ body {
 }
 .clue-zone { min-width: 44px; min-height: 44px; }
 .clue-zone:focus-visible { outline: 2px solid #f4cf80; outline-offset: 2px; }
+.clue-access-list { margin-bottom: 12px; }
+.clue-access-list summary { cursor: pointer; padding: 10px 0; color: var(--text-light); }
+.clue-access-list div { display: flex; flex-wrap: wrap; gap: 8px; }
+.clue-access-list button { min-height: 44px; padding: 8px 12px; border: 1px solid var(--wood-line); border-radius: 5px; background: #2a2018; color: var(--text-light); cursor: pointer; }
 .upgrade-section > summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
 
 /* Dialogue Panel: Dark Smoked Teak */
@@ -6403,7 +6407,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
           id: 'sari2_update',
           tone: 'Ramah',
           revealsName: true,
-          playerLine: 'Gimana kondisi bangsal malam ini, Mbak? Kamar 4 sudah aman?',
+          playerLine: 'Gimana kondisi bangsal malam ini, Mbak? Shift-nya lebih tenang?',
           replies: [
             { speaker: 'guest', text: 'Kamar 4 dikosongin hari ini, Mas. Oh ya, aku Sari kalau semalam lupa kenalan. Tadi pas aku cek buku pasien lama, ada nama Pak Wiryo yang pernah dirawat di sana sepuluh tahun lalu...' },
             { speaker: 'guest', text: 'Aku merinding sendiri bacanya. Bikin yang adem ya, Mas, biar aku bisa tidur habis ini.' }
@@ -6945,7 +6949,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
         }      ],
       hotspots: [
         { id: 'laras_face', label: 'Wajah Pucat Tanpa Embun', x: 49.5, y: 40, w: 11, h: 13, clueTitle: 'Tanpa Embun Napas', clueIcon: 'eye', observation: 'Bibirnya pucat kebiruan dan tidak ada sedikit pun embun napas keluar saat ia berbicara.' },
-        { id: 'laras_wrist', label: 'Gelang Kamar 4', x: 54, y: 84, w: 12, h: 14, clueTitle: 'Gelang KAMAR 4 · 23:00', clueIcon: 'batin', observation: 'Gelang pasien rumah sakit yang sudah usang bertuliskan "KAMAR 4 · 23:00"—persis seperti catatan ruang jenazah Mas Dimas!' },
+        { id: 'laras_wrist', label: 'Gelang Kamar 4', x: 54, y: 84, w: 12, h: 14, clueTitle: 'Gelang KAMAR 4 · 23:00', clueIcon: 'batin', observation: 'Gelang pasien rumah sakit yang sudah usang bertuliskan "KAMAR 4 · 23:00".' },
         { id: 'wiryo_embers', label: 'Bara Anglo Meredup', x: 74, y: 78, w: 13, h: 24, clueTitle: 'Hawa Beku di Sekitar Meja', clueIcon: 'flame', observation: 'Bara arang di anglo mengecil pelan dan terasa dingin setiap kali ia mencondongkan badan.' }
       ],
       outcomes: {
@@ -6955,8 +6959,8 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
           tip: 14000,
           title: 'Kamar 4 Akhirnya Tenang',
           reaction: 'Begitu wangi bunga malam naik, raut cemas di wajahnya luruh seketika. "Terima kasih, Mas... sekarang aku ingat jalan pulang. Tolong sampaikan ke perawat malam, Kamar 4 sudah tidak dingin lagi." Ia memudar lembut bersama aroma melati.',
-          ripple: 'Kamu berhasil menenangkan arwah Laras dari Kamar 4 dengan takaran yang benar.',
-          primbonUnlock: 'Catatan Kamar 4: Laras akhirnya pulang dengan tenang setelah sepuluh tahun tertahan di antara kabut RS Selatan.'
+          ripple: 'Pengunjung dari Kamar 4 pergi dengan tenang.',
+          primbonUnlock: 'Catatan Kamar 4: Wangi melati membantu pengunjung yang tersesat menemukan jalan pulang.'
         },
         dispel: {
           flag: 'laras_dispelled',
@@ -6965,7 +6969,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
           title: 'Samaran Kamar 4 Terbuka',
           reaction: 'Gelas bergetar halus dan bayangan kamar rumah sakit tua berkelebat di kaca jendela. Ia menatapmu sedih namun lega. "Sekarang kamu tahu kebenaran Kamar 4, Mas..." lalu menghilang ke kabut.',
           ripple: 'Daun Kelor membuka kisah tragis Kamar 4 sepenuhnya.',
-          primbonUnlock: 'Catatan Kamar 4: Daun Kelor menyingkap bahwa Laras tidak pernah keluar hidup-hidup dari Kamar 4.'
+          primbonUnlock: 'Catatan Kamar 4: Daun Kelor menyingkap bayangan lama dari kamar rumah sakit.'
         },
         scalding: {
           flag: 'laras_burned',
@@ -10622,7 +10626,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
       replyTimer = null;
     }
     if (pendingReplies.length > 0) {
-      pendingReplies.forEach(r => state.chatLog.push({ speaker: r.speaker, text: r.text }));
+      pendingReplies.forEach(r => state.chatLog.push({ ...r }));
       pendingReplies = [];
       if (shouldRender) render();
     }
@@ -10637,7 +10641,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
       replyTimer = null;
       const next = pendingReplies.shift();
       if (next) {
-        state.chatLog.push({ speaker: next.speaker, text: next.text });
+        state.chatLog.push({ ...next });
         AUDIO.playPaperPin();
         render();
         if (pendingReplies.length > 0) scheduleNextReply();
@@ -10701,7 +10705,8 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
     const guest = ENGINE.getCurrentGuest(state);
     if (!guest) return;
     if (!state.chatLog || state.chatLog.length === 0) {
-      state.chatLog = ENGINE.getGuestOpeningLines(state, guest);
+      const speakerName = ENGINE.getGuestDisplayName(state, guest);
+      state.chatLog = ENGINE.getGuestOpeningLines(state, guest).map(turn => turn.speaker === 'guest' ? { ...turn, speakerName } : turn);
     }
   }
 
@@ -11123,7 +11128,8 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
         <div class="kitab-archive-list">
           ${ENGINE.NIGHT1_ENDINGS.map(e => {
             const found = archive.endings.includes(e.key);
-            return `<div class="kitab-archive-row ${found ? 'found' : ''}"><strong>${found ? escapeHtml(e.guest) : 'Pengunjung belum ditemukan'}</strong><span>${found ? escapeHtml(e.title) : '???'}</span></div>`;
+            const guestKnown = found && (!e.key.startsWith('laras:') || state.knownNames.laras);
+            return `<div class="kitab-archive-row ${found ? 'found' : ''}"><strong>${guestKnown ? escapeHtml(e.guest) : 'Pengunjung belum ditemukan'}</strong><span>${found ? escapeHtml(e.title) : '???'}</span></div>`;
           }).join('')}
         </div>
         ${milestone ? `
@@ -11321,7 +11327,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
       if (turn.speaker === 'player') {
         return `<div class="relay-turn player"><span class="relay-speaker-tag">Kamu:</span>"${escapeHtml(turn.text)}"</div>`;
       }
-      return `<div class="relay-turn guest"><span class="relay-speaker-tag">${escapeHtml(displayName)}:</span>"${escapeHtml(turn.text)}"</div>`;
+      return `<div class="relay-turn guest"><span class="relay-speaker-tag">${escapeHtml(turn.speakerName || guest.unknownName || displayName)}:</span>"${escapeHtml(turn.text)}"</div>`;
     }).join('') + (pendingReplies.length > 0 ? `<div class="relay-turn typing"><span>...</span><small>(klik untuk lanjut)</small></div>` : '');
 
     const payInfo = isServed ? (state.servedOutcome.payInfo || { total: guest.basePay + (state.servedOutcome.outcome.tip || 0), tip: state.servedOutcome.outcome.tip || 0, gelasBonus: 0, kantilBonus: 0, humanBatinPenalty: false, tier: 'perfect', reason: '' }) : null;
@@ -11445,6 +11451,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
         </div>
 
         <section class="dialogue-panel">
+          ${!isServed && visibleHotspots.length ? `<details class="clue-access-list"><summary>Amati pengunjung</summary><div>${visibleHotspots.map(h => `<button type="button" data-hotspot="${h.id}">Amati ${escapeHtml(h.label)}</button>`).join('')}</div></details>` : ''}
           <div class="dialogue-header">
             <div class="speaker-badge">
               <span class="speaker-name">${escapeHtml(displayName)}</span>
@@ -11863,7 +11870,8 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
           <div class="archive-grid">
             ${ENGINE.NIGHT1_ENDINGS.map(e => {
               const found = archive.endings.includes(e.key);
-              return `<div class="archive-pill ${found ? 'found' : ''}"><strong>${found ? escapeHtml(e.guest) : 'Pengunjung belum ditemukan'}</strong> · ${found ? escapeHtml(e.title) : '???'}</div>`;
+              const guestKnown = found && (!e.key.startsWith('laras:') || state.knownNames.laras);
+              return `<div class="archive-pill ${found ? 'found' : ''}"><strong>${guestKnown ? escapeHtml(e.guest) : 'Pengunjung belum ditemukan'}</strong> · ${found ? escapeHtml(e.title) : '???'}</div>`;
             }).join('')}
           </div>
           ${milestone ? `
@@ -11939,8 +11947,12 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
     if (node.revealsName) {
       ENGINE.revealGuestName(state, guest);
     }
+    if (node.id === 'sari4_truth') {
+      state.flags.kamar4_archive_read = true;
+      ENGINE.revealGuestName(state, DATA.GUESTS.find(g => g.id === 'laras'));
+    }
     state.chatLog.push({ speaker: 'player', text: node.playerLine });
-    pendingReplies = (node.replies || []).map(r => ({ speaker: r.speaker, text: r.text }));
+    pendingReplies = (node.replies || []).map(r => ({ speaker: r.speaker, text: r.text, ...(r.speaker === 'guest' ? { speakerName: ENGINE.getGuestDisplayName(state, guest) } : {}) }));
     AUDIO.playPaperPin();
     render();
     scheduleNextReply();
@@ -12376,6 +12388,13 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
         AUDIO.playPourAndClink(revealedBatin ? 'batin' : 'normal');
         render();
         global.setTimeout(() => {
+          if (guest.id === 'sari_m4' && !state.flags.kamar4_archive_read) {
+            const archiveNode = guest.conversation.find(node => node.id === 'sari4_truth');
+            state.chatLog.push({ speaker: 'stage', text: 'Sambil menunggu jamu, ia membuka map yang dibawanya.' });
+            for (const reply of archiveNode.replies) state.chatLog.push({ ...reply, ...(reply.speaker === 'guest' ? { speakerName: ENGINE.getGuestDisplayName(state, guest) } : {}) });
+            state.flags.kamar4_archive_read = true;
+            ENGINE.revealGuestName(state, DATA.GUESTS.find(g => g.id === 'laras'));
+          }
           const res = ENGINE.serveCurrentGuest(state);
           pourState = null;
           if (res) {
