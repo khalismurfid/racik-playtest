@@ -2519,6 +2519,21 @@ body {
   font-family: var(--font-sans);
 }
 
+.clue-popup-cta {
+  display: block;
+  min-height: 44px;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--ink-muted);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+.clue-zone { min-width: 44px; min-height: 44px; }
+.clue-zone:focus-visible { outline: 2px solid #f4cf80; outline-offset: 2px; }
+.upgrade-section > summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
+
 /* Dialogue Panel: Dark Smoked Teak */
 .dialogue-panel {
   background: linear-gradient(180deg, #1c1612 0%, #16110e 100%);
@@ -6121,6 +6136,8 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
           tip: 5000,
           title: 'Hangat & Seimbang',
           reaction: 'Dia nyeruput pelan. Bahunya langsung turun, napasnya lega. "Wah... ini baru pas, Mas. Anget di dada tapi perut ikut nyaman. Makasih ya, aku Raka—besok-besok mampir lagi!"',
+          reactionKnown: 'Dia nyeruput pelan. Bahunya langsung turun, napasnya lega. "Wah... ini baru pas, Mas. Anget di dada tapi perut ikut nyaman. Makasih ya, besok-besok mampir lagi!"',
+          revealsName: true,
           ripple: 'Mas Raka selesai narik dengan aman sebelum subuh.',
           primbonUnlock: 'Catatan Mbah #1: Kunyit dan gula aren menyeimbangkan rasa pedas Jahe Merah supaya hangatnya nyaman di lambung.'
         },
@@ -6205,7 +6222,9 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
           tip: 6000,
           title: 'Kencur & Melati Penenang',
           reaction: 'Sorot matanya langsung lebih tenang. Dia ngabisin gelasnya pelan-pelan. "Makasih ya, Mas... aku Sari. Akhirnya kepalaku sepi sebentar." Payung lipatnya ketinggalan di bangku.',
-          ripple: 'Malam 2: Mbak Sari bakal balik ngambil payungnya dan cerita lebih terbuka soal Kamar 4.',
+          reactionKnown: 'Sorot matanya langsung lebih tenang. Dia ngabisin gelasnya pelan-pelan. "Makasih ya, Mas... akhirnya kepalaku sepi sebentar." Payung lipatnya ketinggalan di bangku.',
+          revealsName: true,
+          ripple: 'Payung lipat biru masih tersandar di bangku setelah ia pergi.',
           primbonUnlock: 'Catatan Mbah #2: Kencur yang diulek mentah bikin pengunjung lebih tenang. Kalau sudah nyaman, biasanya mereka cerita sendiri.'
         },
         truth_bitter: {
@@ -6214,7 +6233,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
           tip: 4000,
           title: 'Pahit Jujur',
           reaction: 'Dia meringis nahan pahit yang menusuk, lalu tiba-tiba bisik terlalu cepat, "Harusnya aku nggak biarin dia keluar lewat pintu belakang... padahal jasnya kering waktu hujan..." Dia langsung nutup mulutnya sendiri.',
-          ripple: 'Malam 2: Kamu dapet petunjuk awal soal pasien Kamar 4, tapi dia jadi agak jaga jarak.',
+          ripple: 'Ucapannya menyisakan pertanyaan, tapi ia buru-buru menutup diri.',
           primbonUnlock: 'Catatan Mbah #2: Brotowali rebus di bara besar bikin orang gampang kelepasan bicara, tapi siap-siap saja dia jadi tidak nyaman.'
         },
         wrong: {
@@ -6275,6 +6294,8 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
           tip: 8000,
           title: 'Hangat & Pas',
           reaction: 'Dia tersenyum hangat. "Rasanya persis kayak racikan Mbah. Ibu Lastri pamit dulu ya, Nak. Jaga bara tetap hidup besok malam."',
+          reactionKnown: 'Dia tersenyum hangat. "Rasanya persis kayak racikan Mbah. Ibu pamit dulu ya, Nak. Jaga bara tetap hidup besok malam."',
+          revealsName: true,
           ripple: 'Malam pertama selesai dengan tenang. Pesan Bu Lastri soal bara dingin masih terngiang.',
           primbonUnlock: 'Pesan Bu Lastri: Kalau suatu malam bara anglo berubah dingin sendiri, hindari Jahe Merah dan gunakan seduhan melati.'
         },
@@ -6588,6 +6609,8 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
           tip: 7000,
           title: 'Tepat Sasaran (Hangat Manusia)',
           reaction: 'Keringat hangat langsung keluar di dahinya. "Alhamdulillah... langsung plong di dada, Mas. Makasih banyak ya, aku Bagas—kapan-kapan mampir lagi."',
+          reactionKnown: 'Keringat hangat langsung keluar di dahinya. "Alhamdulillah... langsung plong di dada, Mas. Makasih banyak ya, kapan-kapan mampir lagi."',
+          revealsName: true,
           ripple: 'Instingmu tepat: meski jaketnya kering dan sikapnya kaku, Mas Bagas memang manusia.',
           primbonUnlock: null
         },
@@ -6624,7 +6647,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
       batinAura: {
         type: 'batin',
         title: 'Pengunjung dari Dunia Lain · Samaran Halus',
-        text: 'Tidak ada hawa hangat di tubuhnya. Bayangan selendang indigo di belakang bahunya melayang pelan tanpa ditiup angin. Jangan tertipu permintaannya—jahe akan melukainya!'
+        text: 'Tidak ada hawa hangat di tubuhnya. Bayangan selendang indigo di belakang bahunya melayang pelan tanpa ditiup angin.'
       },
       batinReaction: 'Ia tersenyum tipis sambil merapikan selendangnya. "Kenapa, Mas? Ada yang aneh sama selendang saya?"',
       openingLines: [
@@ -6882,7 +6905,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
       batinAura: {
         type: 'batin',
         title: 'Pengunjung dari Dunia Lain · Pasien Kamar 4',
-        text: 'Tidak ada panas kehidupan di tubuhnya. Gelang rumah sakit di pergelangannya ternoda darah tua bertuliskan "KAMAR 4 · 23:00". Jangan tertipu permintaannya—jahe akan membakarnya!'
+        text: 'Tidak ada panas kehidupan di tubuhnya. Gelang rumah sakit di pergelangannya ternoda darah tua bertuliskan "KAMAR 4 · 23:00".'
       },
       batinReaction: 'Ia berhenti menggigil seketika. Kepalanya miring pelan menatapmu. "Kamu... bisa melihatku, Mas? Dokter Wiryo bilang tidak banyak yang bisa."',
       openingLines: [
@@ -6914,7 +6937,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
         {
           id: 'laras_home',
           tone: 'Ramah',
-          playerLine: 'Mbak Laras jangan buru-buru pulang dulu. Duduk tenang saja di sini sampai kabutnya agak reda.',
+          playerLine: 'Mbak jangan buru-buru pulang dulu. Duduk tenang saja di sini sampai kabutnya agak reda.',
           replies: [
             { speaker: 'stage', text: 'Bibirnya yang pucat melengkung tipis. Untuk sesaat, getar dingin di bahunya tampak mereda.' },
             { speaker: 'guest', text: 'Terima kasih, Mas... sudah lama sekali tidak ada yang menyuruhku duduk tenang tanpa panik.' }
@@ -6981,15 +7004,14 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
       },
       batinReaction: 'Dia mengernyit tidak nyaman. "Mas... jangan natap aku kayak gitu dong, aku udah cukup merinding dari tadi."',
       openingLines: [
-        { speaker: 'stage', text: 'Mbak Sari masuk sambil memeluk map cokelat tua bertuliskan "ARSIP KAMAR 4 · RS SELATAN". Tangannya masih sedikit gemetar.' },
+        { speaker: 'stage', text: 'Perempuan berkardigan itu masuk sambil memeluk map cokelat tua bertuliskan "ARSIP KAMAR 4 · RS SELATAN". Tangannya masih sedikit gemetar.' },
         { speaker: 'guest', text: 'Mas... aku nemu berkas lamanya! Boleh bikinin yang nenangin tanpa gula sambil aku cerita semuanya?' }
       ],
       conversation: [
         {
           id: 'sari4_truth',
           tone: 'Amati',
-          revealsName: true,
-          playerLine: 'Ada apa di dalam berkas Kamar 4 itu, Mbak Sari?',
+          playerLine: 'Ada apa di dalam berkas Kamar 4 itu, Mbak?',
           replies: [
             { speaker: 'stage', text: 'Dia membuka map tua itu di atas meja jati. Terlihat foto dokter tua berkacamata bundar—persis Pak Wiryo.' },
             { speaker: 'guest', text: 'Sepuluh tahun lalu, dokter jaga malam Kamar 4 namanya Dokter Wiryo. Malam itu pasien bernama Laras gagal diselamatkan waktu badai besar, dan Dokter Wiryo sendiri kolaps tak lama setelahnya.' },
@@ -7194,6 +7216,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
       flags: {},
       unlockedNotes: [],
       history: [],
+      runHistory: [],
       // Mata Batin resource (ONLY unlocked in Malam 3+; resets every night, +1 per pengunjung served)
       mataBatinCharges: MATA_BATIN_MAX,
       mataBatinMax: MATA_BATIN_MAX,
@@ -7290,7 +7313,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
       }
       if (flags.sari_trusted || flags.sari_m2_calm) {
         return [
-          { speaker: 'stage', text: 'Mbak Sari masuk tergesa sambil memeluk map cokelat tua bertuliskan "ARSIP KAMAR 4 · RS SELATAN". Ia tampak lega melihatmu.' },
+          { speaker: 'stage', text: 'Perempuan berkardigan itu masuk tergesa sambil memeluk map cokelat tua bertuliskan "ARSIP KAMAR 4 · RS SELATAN". Ia tampak lega melihatmu.' },
           { speaker: 'guest', text: 'Mas... akhirnya aku nemu berkas lamanya! Untung kamu masih buka. Boleh bikinin yang nenangin tanpa gula kayak biasa sambil aku tunjukin semuanya?' }
         ];
       }
@@ -7371,7 +7394,11 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
       state.cash = 0;
       state.upgrades = {};
       state.flags = {};
+      state.runHistory = [];
+      state.runHistoryIncomplete = false;
     }
+    // Replaying a night replaces its entries instead of counting both attempts.
+    state.runHistory = (state.runHistory || []).filter(entry => entry.night < state.night);
     if (!state.upgrades) state.upgrades = {};
     state.nightIntroStep = 0;
     state.guestIndex = 0;
@@ -7867,6 +7894,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
 
     const { outcomeKey, evalRes } = judgeGuestBrew(guest.id, state.cup, state.heat, state.upgrades);
     const outcome = guest.outcomes[outcomeKey] || guest.outcomes.wrong;
+    const alreadyKnown = isGuestNameKnown(state, guest);
     const payInfo = calculateBrewPay(guest, outcomeKey, outcome, evalRes, state.upgrades, !!state.mataBatinUsedOnGuest);
     payInfo.diagnosis = diagnoseBrewMiss(guest, outcomeKey, evalRes);
 
@@ -7877,9 +7905,12 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
     if (outcome.primbonUnlock && !state.unlockedNotes.includes(outcome.primbonUnlock)) {
       state.unlockedNotes.push(outcome.primbonUnlock);
     }
-    state.servedOutcome = { key: outcomeKey, outcome, evalRes, payInfo };
+    const displayedOutcome = { ...outcome, reaction: alreadyKnown && outcome.reactionKnown ? outcome.reactionKnown : outcome.reaction };
+    if (outcome.revealsName) revealGuestName(state, guest);
+    state.servedOutcome = { key: outcomeKey, outcome: displayedOutcome, evalRes, payInfo };
     state.dialogueStep = 'served';
-    state.history.push({
+    const entry = {
+      night: state.night,
       guestId: guest.id,
       guestName: getGuestDisplayName(state, guest),
       outcomeKey,
@@ -7891,7 +7922,10 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
       payReason: payInfo.reason,
       cup: state.cup.map(i => `${getHerbById(i.herbId).name} (${DATA.PREP_METHODS[i.prep].label})`),
       heat: state.heat
-    });
+    };
+    state.history.push(entry);
+    if (!Array.isArray(state.runHistory)) state.runHistory = [];
+    state.runHistory.push(entry);
     state.screen = 'counter';
     return state.servedOutcome;
   }
@@ -8065,7 +8099,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
 
   function computeFinalEpilogue(state) {
     const flags = (state && state.flags) || {};
-    const hist = (state && state.history) || [];
+    const hist = (state && state.runHistory) || (state && state.history) || [];
     const upgs = (state && state.upgrades) || {};
     const upgradesOwned = Object.keys(upgs).filter(k => upgs[k]).length;
     const totalUpgrades = (DATA.UPGRADES || []).length || 6;
@@ -8081,7 +8115,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
     else if (larasPeace || penjemputPeace) kamar4Status = 'Setengah Tenang';
     else if (larasBurned || penjemputBurned) kamar4Status = 'Terluka & Sunyi';
 
-    if ((larasPeace && penjemputPeace) || (penjemputPeace && zeroPayCount === 0)) {
+    if ((larasPeace && penjemputPeace) || (penjemputPeace && zeroPayCount === 0 && !state.runHistoryIncomplete)) {
       return {
         id: 'penerus_sejati',
         tier: 'Ending I · Akhir Terbaik',
@@ -8089,12 +8123,14 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
         subtitle: 'Keseimbangan antara yang hangat dan yang sunyi kini di tanganmu.',
         paragraphs: [
           'Ketika azan subuh mulai mengalun dari kejauhan, lentera kuningan tua di sudut meja masih menyala tenang. Tidak ada lagi embun dingin yang menempel di kaca jendela, dan arsip Kamar 4 yang dibawa Mbak Sari akhirnya bisa ditutup rapat dengan damai.',
-          'Mulai malam ini, warga Yogyakarta tahu ke mana harus pulang saat tubuh menggigil di tengah hujan. Di sisi lain tirai malam, para penunggu Jalan Selatan pun menunduk hormat pada penjaga baru yang meneruskan janji Mbah.'
+          'Mulai malam ini, warga Yogyakarta tahu ke mana harus pulang saat tubuh menggigil di tengah hujan. Di sisi lain tirai malam, para penunggu Jalan Selatan pun menunduk hormat pada penjaga baru yang meneruskan janji Mbah.',
+          ...(flags.ratri_burned ? ['Namun bau melati hangus masih mengingatkanmu pada Ratri. Tak semua luka malam ini bisa hilang begitu saja; takaran berikutnya harus lebih hati-hati.'] : [])
         ],
         kamar4Status,
         upgradesOwned,
         totalUpgrades,
         zeroPayCount,
+        historyIncomplete: !!state.runHistoryIncomplete,
         totalServed: hist.length
       };
     }
@@ -8113,6 +8149,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
         upgradesOwned,
         totalUpgrades,
         zeroPayCount,
+        historyIncomplete: !!state.runHistoryIncomplete,
         totalServed: hist.length
       };
     }
@@ -8130,6 +8167,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
       upgradesOwned,
       totalUpgrades,
       zeroPayCount,
+      historyIncomplete: !!state.runHistoryIncomplete,
       totalServed: hist.length
     };
   }
@@ -10471,9 +10509,11 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
       if (!global.localStorage) return;
       if (state.screen === 'title' || state.screen === 'intro') return;
       const payload = {
+        ...state,
+        saveVersion: 2,
+        pendingReplies: pendingReplies.slice(),
         night: state.night,
-        guestIndex: state.screen === 'closing' ? 0 : state.guestIndex,
-        screen: state.screen === 'closing' ? 'closing' : 'counter',
+        screen: state.screen,
         cash: state.cash || 0,
         nightEarnings: state.nightEarnings || 0,
         tips: state.tips || 0,
@@ -10931,7 +10971,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
           <button type="button" class="clue-popup-close" id="btn-close-clue-popup" aria-label="Tutup petunjuk">✕</button>
         </div>
         <p class="clue-popup-desc">${escapeHtml(spot.observation)}</p>
-        <div class="clue-popup-cta">${pinned ? '✓ Sudah masuk catatan' : 'Klik buat catat petunjuk'}</div>
+        <button type="button" class="clue-popup-cta" id="btn-pin-clue">${pinned ? '✓ Sudah masuk catatan' : 'Catat petunjuk'}</button>
       </div>
     `;
   }
@@ -11083,7 +11123,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
         <div class="kitab-archive-list">
           ${ENGINE.NIGHT1_ENDINGS.map(e => {
             const found = archive.endings.includes(e.key);
-            return `<div class="kitab-archive-row ${found ? 'found' : ''}"><strong>${escapeHtml(e.guest)}</strong><span>${found ? escapeHtml(e.title) : '???'}</span></div>`;
+            return `<div class="kitab-archive-row ${found ? 'found' : ''}"><strong>${found ? escapeHtml(e.guest) : 'Pengunjung belum ditemukan'}</strong><span>${found ? escapeHtml(e.title) : '???'}</span></div>`;
           }).join('')}
         </div>
         ${milestone ? `
@@ -11305,6 +11345,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
     ` : '';
 
     const availableNodes = !isServed ? getAvailableConversationNodes(guest) : [];
+    const undiscoveredClueTalk = !isServed && (guest.conversation || []).some(node => node.requiresClue && !(state.inspectedIds || []).includes(node.requiresClue) && !(state.askedNodeIds || []).includes(node.id));
     const convMenuHtml = !isServed ? `
       <div class="conv-menu">
         <div class="conv-menu-header">
@@ -11328,6 +11369,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
             `).join('')}
           </div>
         ` : `<p class="conv-done-note">Obrolan sudah cukup jelas. Kamu bisa langsung mulai racik jamu di belakang.</p>`}
+        ${undiscoveredClueTalk ? '<p class="conv-done-note">Amati pengunjung untuk menemukan topik obrolan lain.</p>' : ''}
       </div>
     ` : '';
 
@@ -11762,7 +11804,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
             <div class="ep-stat"><span class="ep-val">${escapeHtml(epilogue.kamar4Status)}</span><span class="ep-lbl">Status Kamar 4</span></div>
             <div class="ep-stat"><span class="ep-val">${epilogue.upgradesOwned}/${epilogue.totalUpgrades}</span><span class="ep-lbl">Peralatan &amp; Bahan</span></div>
             <div class="ep-stat"><span class="ep-val">${fmtRp(state.cash)}</span><span class="ep-lbl">Kas Akhir Kedai</span></div>
-            <div class="ep-stat"><span class="ep-val">${epilogue.zeroPayCount === 0 ? 'Nihil' : epilogue.zeroPayCount + 'x'}</span><span class="ep-lbl">Racikan Rp0</span></div>
+            <div class="ep-stat"><span class="ep-val">${epilogue.historyIncomplete ? '≥ ' + epilogue.zeroPayCount + 'x' : (epilogue.zeroPayCount === 0 ? 'Nihil' : epilogue.zeroPayCount + 'x')}</span><span class="ep-lbl">Racikan Rp0${epilogue.historyIncomplete ? ' · data lama tidak lengkap' : ''}</span></div>
           </div>
         </div>
     ` : '';
@@ -11799,13 +11841,14 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
           `).join('')}
         </div>
 
-        <div class="upgrade-section">
+        <${hasNextNight ? 'div' : 'details'} class="upgrade-section">
+          ${hasNextNight ? '' : '<summary>Belanja &amp; Peralatan Kedai</summary>'}
           <div class="upgrade-section-head">
             <h4>Belanja &amp; Peralatan Kedai</h4>
             <span>Saldo: <strong>${fmtRp(state.cash)}</strong></span>
           </div>
           ${renderUpgradeCardsGrid()}
-        </div>
+        </${hasNextNight ? 'div' : 'details'}>
 
         <div class="teaser-box">
           <h4>Kabar Pagi Yogyakarta (Dampak Racikanmu)</h4>
@@ -11820,7 +11863,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
           <div class="archive-grid">
             ${ENGINE.NIGHT1_ENDINGS.map(e => {
               const found = archive.endings.includes(e.key);
-              return `<div class="archive-pill ${found ? 'found' : ''}"><strong>${escapeHtml(e.guest)}</strong> · ${found ? escapeHtml(e.title) : '???'}</div>`;
+              return `<div class="archive-pill ${found ? 'found' : ''}"><strong>${found ? escapeHtml(e.guest) : 'Pengunjung belum ditemukan'}</strong> · ${found ? escapeHtml(e.title) : '???'}</div>`;
             }).join('')}
           </div>
           ${milestone ? `
@@ -11864,17 +11907,23 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
       stageLayer.innerHTML = ART.renderCounterStageLayerSVG(isBatinVisual, activeClueId, ENGINE.getNightConfig(state.night), guest.portraitId || guest.id, showReflection, state.upgrades);
     }
 
-    const closePop = document.getElementById('btn-close-clue-popup');
-    const popBox = document.getElementById('active-clue-popup');
-    const dismissPop = () => { activeClueId = null; updateCluePopupOnly(); };
-    if (closePop) closePop.addEventListener('click', (e) => { e.stopPropagation(); dismissPop(); });
-    if (popBox) popBox.addEventListener('click', dismissPop);
+    bindCluePopup();
 
     const wrap = document.getElementById('guest-portrait-wrap');
     if (wrap) {
       wrap.className = `guest-portrait-wrap${activeClueId ? ` hl-${activeClueId}` : ''}${batinHorror ? ' batin-horror' : ''}`;
     }
     updateAtmosphere();
+  }
+
+  function bindCluePopup() {
+    const close = document.getElementById('btn-close-clue-popup');
+    const pin = document.getElementById('btn-pin-clue');
+    if (close) close.addEventListener('click', () => { activeClueId = null; updateCluePopupOnly(); });
+    if (pin) pin.addEventListener('click', () => {
+      if (activeClueId) ENGINE.pinClue(state, activeClueId);
+      render();
+    });
   }
 
   function selectConversationNode(nodeId) {
@@ -12080,8 +12129,18 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
         state.seenBatinTut = !!saved.seenBatinTut;
         state.tutorialDismissed = !!saved.tutorialDismissed;
         state.seenWorkbenchTip = !!saved.seenWorkbenchTip;
-        state.guestIndex = saved.guestIndex || 0;
-        state.screen = saved.screen === 'closing' ? 'closing' : 'counter';
+        if (saved.saveVersion === 2) {
+          state = { ...state, ...saved };
+          state.chatLog = [...(saved.chatLog || []), ...(saved.pendingReplies || [])];
+          delete state.pendingReplies;
+          delete state.saveVersion;
+          pendingReplies = [];
+        } else {
+          state.guestIndex = saved.guestIndex || 0;
+          state.screen = saved.screen === 'closing' ? 'closing' : 'counter';
+          // Older saves did not retain prior-night ledgers.
+          state.runHistoryIncomplete = saved.night > 1;
+        }
         if (state.screen === 'counter') triggerGuestEntrance();
         render();
       });
@@ -12184,26 +12243,6 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
 
     document.querySelectorAll('[data-hotspot]').forEach(btn => {
       const id = btn.getAttribute('data-hotspot');
-      btn.addEventListener('mouseenter', () => {
-        activeClueId = id;
-        updateCluePopupOnly();
-      });
-      btn.addEventListener('mouseleave', () => {
-        if (activeClueId === id) {
-          activeClueId = null;
-          updateCluePopupOnly();
-        }
-      });
-      btn.addEventListener('focus', () => {
-        activeClueId = id;
-        updateCluePopupOnly();
-      });
-      btn.addEventListener('blur', () => {
-        if (activeClueId === id) {
-          activeClueId = null;
-          updateCluePopupOnly();
-        }
-      });
       btn.addEventListener('click', () => {
         const guest = ENGINE.getCurrentGuest(state);
         const spot = guest && guest.hotspots.find(h => h.id === id);
@@ -12310,10 +12349,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
       });
     });
 
-    const closePop = document.getElementById('btn-close-clue-popup');
-    const popBox = document.getElementById('active-clue-popup');
-    if (closePop) closePop.addEventListener('click', (e) => { e.stopPropagation(); activeClueId = null; updateCluePopupOnly(); });
-    if (popBox) popBox.addEventListener('click', () => { activeClueId = null; updateCluePopupOnly(); });
+    bindCluePopup();
 
     const relayFeedEl = document.getElementById('relay-feed');
     if (relayFeedEl) {
@@ -12544,6 +12580,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
 
     updateAtmosphere();
     bindEvents();
+    saveRun();
   }
 
   function bindGlobalKeys() {
