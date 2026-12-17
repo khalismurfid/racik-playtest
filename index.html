@@ -6411,6 +6411,10 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
           replies: [
             { speaker: 'guest', text: 'Kamar 4 dikosongin hari ini, Mas. Oh ya, aku Sari kalau semalam lupa kenalan. Tadi pas aku cek buku pasien lama, ada nama Pak Wiryo yang pernah dirawat di sana sepuluh tahun lalu...' },
             { speaker: 'guest', text: 'Aku merinding sendiri bacanya. Bikin yang adem ya, Mas, biar aku bisa tidur habis ini.' }
+          ],
+          repliesKnown: [
+            { speaker: 'guest', text: 'Kamar 4 dikosongin hari ini, Mas. Tadi pas aku cek buku pasien lama, ada nama Pak Wiryo yang pernah dirawat di sana sepuluh tahun lalu...' },
+            { speaker: 'guest', text: 'Aku merinding sendiri bacanya. Bikin yang adem ya, Mas, biar aku bisa tidur habis ini.' }
           ]
         },
         {
@@ -11939,6 +11943,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
     if (!guest) return;
     const node = (guest.conversation || []).find(n => n.id === nodeId);
     if (!node) return;
+    const nameWasKnown = ENGINE.isGuestNameKnown(state, guest);
 
     flushPendingReplies(false);
     if (!state.askedNodeIds.includes(node.id)) {
@@ -11952,7 +11957,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
       ENGINE.revealGuestName(state, DATA.GUESTS.find(g => g.id === 'laras'));
     }
     state.chatLog.push({ speaker: 'player', text: node.playerLine });
-    pendingReplies = (node.replies || []).map(r => ({ speaker: r.speaker, text: r.text, ...(r.speaker === 'guest' ? { speakerName: ENGINE.getGuestDisplayName(state, guest) } : {}) }));
+    pendingReplies = ((nameWasKnown && node.repliesKnown) || node.replies || []).map(r => ({ speaker: r.speaker, text: r.text, ...(r.speaker === 'guest' ? { speakerName: ENGINE.getGuestDisplayName(state, guest) } : {}) }));
     AUDIO.playPaperPin();
     render();
     scheduleNextReply();
