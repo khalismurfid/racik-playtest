@@ -2539,6 +2539,18 @@ body {
 .upgrade-section > summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
 .epilogue-summary > summary { cursor: pointer; padding: 12px 0; color: var(--text-light); font-weight: 700; }
 
+@media (max-width: 640px) {
+  .first-brew.workbench-wrap { display: flex; flex-direction: column; }
+  .first-brew > .tutorial-strip { order: 0; }
+  .first-brew > .herb-tray-panel { order: 1; }
+  .first-brew > .workbench-grid { order: 2; }
+  .first-brew > .workbench-footer { order: 3; }
+  .herb-btn { min-height: 48px; }
+  .prep-buttons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+  .btn-prep { min-height: 48px; align-items: center; justify-content: center; padding: 6px 3px; }
+  .tutorial-close, .clue-access-list summary, .dialogue-footer button { min-height: 44px; }
+}
+
 /* Dialogue Panel: Dark Smoked Teak */
 .dialogue-panel {
   background: linear-gradient(180deg, #1c1612 0%, #16110e 100%);
@@ -5623,6 +5635,10 @@ button:not(:disabled):active {
 @keyframes pourRipple {
   0%   { transform: scale(0.5); opacity: 0.75; }
   100% { transform: scale(1.65); opacity: 0; }
+}
+
+@media (max-width: 640px) {
+  .dialogue-footer button, .tutorial-close, .clue-access-list summary { min-height: 44px; }
 }
 
   </style>
@@ -11433,19 +11449,17 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
     if (!state.tutorialDismissed && state.night === 1 && state.guestIndex === 0 && !isServed) {
       const didClue = state.pinnedClues.length > 0;
       const didTalk = state.askedNodeIds.length > 0;
-      const didBook = !!state.openedBook;
+      const guidance = !didTalk
+        ? 'Mulai dengan ngobrol. Pilih salah satu pertanyaan di bawah.'
+        : (!didClue
+          ? 'Coba amati satu petunjuk. Pilih dari daftar “Amati pengunjung” atau sentuh gambar.'
+          : 'Sudah siap? Pilih “Mulai Racik Jamu”. Kitab Mbah juga bisa dibuka kapan saja.');
       tutorialStrip = `
-        <div class="tutorial-strip" id="counter-tutorial-strip">
+        <div class="tutorial-strip" id="counter-tutorial-strip" role="status" aria-live="polite">
           <div class="tut-body">
-            <div><span class="tutorial-tag">Panduan 1/2 · Meja Depan</span> Amati pengunjung di layar, ajak ngobrol biar tahu nama dan keluhannya, lalu cek resep sebelum meracik.</div>
-            <div class="tut-checklist">
-              <span class="tut-pill ${didClue ? 'done' : ''}">${didClue ? '✓' : '1.'} Klik wajah/baju/barang buat catat gejala</span>
-              <span class="tut-pill ${didTalk ? 'done' : ''}">${didTalk ? '✓' : '2.'} Ajak ngobrol (kenalan)</span>
-              <span class="tut-pill ${didBook ? 'done' : ''}">${didBook ? '✓' : '3.'} Buka Kitab Resep Mbah</span>
-              <span class="tut-pill">4. Klik Mulai Racik Jamu</span>
-            </div>
+            <div><span class="tutorial-tag">Panduan · Meja Depan</span> ${guidance}</div>
           </div>
-          <button type="button" class="tutorial-close" id="btn-dismiss-tut">Tutup ✕</button>
+          <button type="button" class="tutorial-close" id="btn-dismiss-tut" aria-label="Lewati panduan">Lewati</button>
         </div>
       `;
     } else if (state.night === 3 && state.guestIndex === 0 && !isServed && !state.seenBatinTut) {
@@ -11501,7 +11515,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
         </div>
 
         <section class="dialogue-panel">
-          ${!isServed && visibleHotspots.length ? `<details class="clue-access-list"><summary>Amati pengunjung</summary><div>${visibleHotspots.map(h => `<button type="button" data-hotspot="${h.id}">Amati ${escapeHtml(h.label)}</button>`).join('')}</div></details>` : ''}
+          ${!isServed && visibleHotspots.length ? `<details class="clue-access-list" ${!state.tutorialDismissed && state.night === 1 && state.guestIndex === 0 && state.askedNodeIds.length > 0 && state.pinnedClues.length === 0 ? 'open' : ''}><summary>Amati pengunjung</summary><div>${visibleHotspots.map(h => `<button type="button" data-hotspot="${h.id}">Amati ${escapeHtml(h.label)}</button>`).join('')}</div></details>` : ''}
           <div class="dialogue-header">
             <div class="speaker-badge">
               <span class="speaker-name">${escapeHtml(displayName)}</span>
@@ -11606,6 +11620,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
         type="button"
         class="herb-btn ${h.id === state.selectedHerbId ? 'selected' : ''} ${h.unlockUpgrade ? 'is-rare' : ''}"
         data-herb="${h.id}"
+        aria-pressed="${h.id === state.selectedHerbId ? 'true' : 'false'}"
         ${cupFull ? 'disabled' : ''}
       >
         <span class="herb-icon-wrap">${ART.renderHerbIllustrationSVG(h.id)}</span>
@@ -11614,26 +11629,20 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
       </button>
     `).join('');
 
-    const didPick = !!state.selectedHerbId || state.cup.length > 0;
-    const didAdd = state.cup.length > 0;
-    const didTaste = !!state.usedTaste;
-    const workbenchTutorial = (!state.tutorialDismissed && !state.seenWorkbenchTip && state.night === 1) ? `
-      <div class="tutorial-strip" id="wb-tutorial-strip">
+    const brewGuidance = state.cup.length === 0
+      ? (selectedHerb ? `Sekarang pilih cara olah untuk ${escapeHtml(selectedHerb.name)}.` : 'Mulai dengan pilih satu bahan di rak.')
+      : (selectedHerb ? `Pilih cara olah untuk ${escapeHtml(selectedHerb.name)}.` : 'Bahan sudah masuk. Tambah bahan lain atau sajikan; kamu juga bisa mencicipi.');
+    const workbenchTutorial = (!state.tutorialDismissed && !state.seenWorkbenchTip && state.night === 1 && state.guestIndex === 0) ? `
+      <div class="tutorial-strip" id="wb-tutorial-strip" role="status" aria-live="polite">
         <div class="tut-body">
-          <div><span class="tutorial-tag">Panduan 2/2 · Meja Racik</span> Masukkan bahan ke kuali, atur bara anglo, lalu cicipi sebelum disajikan.</div>
-          <div class="tut-checklist">
-            <span class="tut-pill ${didPick ? 'done' : ''}">${didPick ? '✓' : '1.'} Pilih bahan di rak bawah</span>
-            <span class="tut-pill ${didAdd ? 'done' : ''}">${didAdd ? '✓' : '2.'} Klik Ulek / Bakar / Rebus</span>
-            <span class="tut-pill ${didTaste ? 'done' : ''}">${didTaste ? '✓' : '3.'} Cicipi Sesendok (opsional)</span>
-            <span class="tut-pill">4. Sajikan Jamu</span>
-          </div>
+          <div><span class="tutorial-tag">Panduan · Meja Racik</span> ${brewGuidance}</div>
         </div>
-        <button type="button" class="tutorial-close" id="btn-dismiss-wb-tut">Tutup ✕</button>
+        <button type="button" class="tutorial-close" id="btn-dismiss-wb-tut" aria-label="Lewati panduan racik">Lewati</button>
       </div>
     ` : '';
 
     return `
-      <div class="workbench-wrap">
+      <div class="workbench-wrap ${state.night === 1 && state.guestIndex === 0 ? 'first-brew' : ''}">
         ${workbenchTutorial}
         <div class="workbench-grid">
           <div class="bench-card">
@@ -11781,7 +11790,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
                   return `
                     <button type="button" class="btn-prep" data-prep="${pid}" ${step2Locked ? 'disabled' : ''}>
                       ${escapeHtml(pm.label)}
-                      <small>${escapeHtml(pm.sub)}</small>
+                      <small>${escapeHtml(({ ulek: 'Haluskan', bakar: 'Panggang', rebus: 'Masak di air' })[pid])}</small>
                       ${deltaBadgeHtml}
                     </button>
                   `;
