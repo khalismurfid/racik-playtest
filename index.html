@@ -2536,6 +2536,8 @@ body {
 .clue-access-list summary { cursor: pointer; padding: 10px 0; color: var(--text-light); }
 .clue-access-list div { display: flex; flex-wrap: wrap; gap: 8px; }
 .clue-access-list button { min-height: 44px; padding: 8px 12px; border: 1px solid var(--wood-line); border-radius: 5px; background: #2a2018; color: var(--text-light); cursor: pointer; }
+.clue-access-list button[aria-pressed="true"] { border-color: #e4b869; background: #4b3520; }
+.clue-list-observation { margin: 8px 0 0; padding: 10px; border-left: 3px solid #e4b869; color: var(--text-light); line-height: 1.45; }
 .upgrade-section > summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
 .epilogue-summary > summary { cursor: pointer; padding: 12px 0; color: var(--text-light); font-weight: 700; }
 
@@ -5639,6 +5641,7 @@ button:not(:disabled):active {
 
 @media (max-width: 640px) {
   .dialogue-footer button, .tutorial-close, .clue-access-list summary { min-height: 44px; }
+  .clue-access-list button { min-height: 48px; flex: 1 1 135px; }
 }
 
   </style>
@@ -10539,6 +10542,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
   let primbonTab = 'compass';
   let hoverPrep = null;
   let activeClueId = null;
+  let clueListPreference = null;
   let inspectFlashId = null;
   let inspectWhisper = null;
   let inspectWhisperTimer = null;
@@ -11378,6 +11382,10 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
     const batinUnlocked = ENGINE.isMataBatinUnlocked(state);
 
     const visibleHotspots = (guest.hotspots || []).filter(h => !h.requiresBatin || batinHorror);
+    const clueListOpen = clueListPreference === null
+      ? !!(global.matchMedia && global.matchMedia('(max-width: 640px)').matches)
+      : clueListPreference;
+    const activeClue = visibleHotspots.find(h => h.id === activeClueId);
     const zonesHtml = !isServed ? visibleHotspots.map(h => `
       <button
         type="button"
@@ -11515,7 +11523,6 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
         </div>
 
         <section class="dialogue-panel">
-          ${!isServed && visibleHotspots.length ? `<details class="clue-access-list" ${!state.tutorialDismissed && state.night === 1 && state.guestIndex === 0 && state.askedNodeIds.length > 0 && state.pinnedClues.length === 0 ? 'open' : ''}><summary>Amati pengunjung</summary><div>${visibleHotspots.map(h => `<button type="button" data-hotspot="${h.id}">Amati ${escapeHtml(h.label)}</button>`).join('')}</div></details>` : ''}
           <div class="dialogue-header">
             <div class="speaker-badge">
               <span class="speaker-name">${escapeHtml(displayName)}</span>
@@ -11526,6 +11533,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
           <div class="relay-feed ${pendingReplies.length > 0 ? 'has-pending' : ''}" id="relay-feed">
             ${feedItems}
           </div>
+          ${!isServed && visibleHotspots.length ? `<details class="clue-access-list" ${clueListOpen ? 'open' : ''}><summary>Amati pengunjung</summary><div>${visibleHotspots.map(h => `<button type="button" data-hotspot="${h.id}" aria-pressed="${state.pinnedClues.some(c => c.id === h.id) ? 'true' : 'false'}">${state.pinnedClues.some(c => c.id === h.id) ? '✓ ' : ''}${escapeHtml(h.label)}</button>`).join('')}</div>${activeClue ? `<p class="clue-list-observation" role="status"><strong>${escapeHtml(activeClue.clueTitle)}</strong> · ${escapeHtml(activeClue.observation)}</p>` : ''}</details>` : ''}
           ${outcomeBanner}
           ${convMenuHtml}
           <div class="dialogue-footer">
@@ -12040,6 +12048,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
     mataBatinActive = false;
     shopModalOpen = false;
     activeClueId = null;
+    clueListPreference = null;
     tasteNote = null;
     resetConfirmPending = false;
     primbonTab = 'compass';
@@ -12321,6 +12330,11 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
       });
     }
 
+    const clueList = document.querySelector('.clue-access-list');
+    if (clueList) clueList.addEventListener('toggle', () => {
+      if (clueList.isConnected) clueListPreference = clueList.open;
+    });
+
     document.querySelectorAll('[data-hotspot]').forEach(btn => {
       const id = btn.getAttribute('data-hotspot');
       btn.addEventListener('click', () => {
@@ -12368,6 +12382,7 @@ window.RACIK_INTRO_IMAGES = {"intro_01": "data:image/jpeg;base64,/9j/4AAQSkZJRgA
         flushPendingReplies(false);
         ENGINE.nextGuest(state);
         activeClueId = null;
+        clueListPreference = null;
         payFloatAnim = null;
         AUDIO.playPaperPin();
         tasteNote = null;
